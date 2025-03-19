@@ -60,3 +60,37 @@ main {
     padding: 2rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+
+.news-item {
+    border-bottom: 1px solid #eee;
+    padding: 1.5rem 0;
+    margin-bottom: 1rem;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+}
+
+.news-item h3 {
+    margin-bottom: 0.5rem;
+}
+
+.news-item h3 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.news-item h3 a:hover {
+    color: #3498db;
+}
+
+.news-meta {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.news-description {
+    color: #555;
+    line-height: 1.5;
+}
