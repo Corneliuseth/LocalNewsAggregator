@@ -32,12 +32,18 @@ function displayNews(articles) {
 }
 
 async function loadNews() {
+    const container = document.getElementById('newsContainer');
+    container.innerHTML = '<div class="loading">Loading news...</div>';
+
     try {
         const response = await fetch('/api/news');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
         allNews = await response.json();
         displayNews(allNews);
     } catch (error) {
-        document.getElementById('newsContainer').innerHTML = '<p>Error loading news.</p>';
+        container.innerHTML = '<div class="error">Failed to load news. Please try again later.</div>';
         console.error('Error:', error);
     }
 }
