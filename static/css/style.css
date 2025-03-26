@@ -26,6 +26,13 @@ header h1 {
     display: flex;
     justify-content: center;
     gap: 10px;
+    margin-bottom: 10px;
+}
+
+.last-updated {
+    text-align: center;
+    color: #bdc3c7;
+    font-size: 0.9rem;
 }
 
 #searchInput {

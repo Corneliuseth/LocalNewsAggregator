@@ -33,7 +33,12 @@ function displayNews(articles) {
 
 async function loadNews() {
     const container = document.getElementById('newsContainer');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const lastUpdated = document.getElementById('lastUpdated');
+
     container.innerHTML = '<div class="loading">Loading news...</div>';
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = 'Loading...';
 
     try {
         const response = await fetch('/api/news');
@@ -42,9 +47,15 @@ async function loadNews() {
         }
         allNews = await response.json();
         displayNews(allNews);
+
+        const now = new Date().toLocaleString();
+        lastUpdated.textContent = `Last updated: ${now}`;
     } catch (error) {
         container.innerHTML = '<div class="error">Failed to load news. Please try again later.</div>';
         console.error('Error:', error);
+    } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Refresh';
     }
 }
 
