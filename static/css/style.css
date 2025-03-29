@@ -117,3 +117,36 @@ main {
     border: 1px solid #f5c6cb;
     border-radius: 4px;
 }
+
+@media (max-width: 768px) {
+    .search-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #searchInput {
+        width: 90%;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: auto;
+        min-width: 120px;
+    }
+
+    main {
+        padding: 0 0.5rem;
+    }
+
+    .news-container {
+        padding: 1rem;
+    }
+
+    .news-item h3 {
+        font-size: 1.1rem;
+    }
+
+    .news-description {
+        font-size: 0.9rem;
+    }
+}
