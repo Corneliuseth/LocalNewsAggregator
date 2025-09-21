@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.claude
+*.so
+.env
+venv/
+env/
+.venv/
+instance/
+CLAUDE.md
+.DS_Store
+*.sqlite
+.coverage
